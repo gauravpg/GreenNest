@@ -7,7 +7,6 @@ import { addItem, selectHasItem } from '../store/cartSlice'
 export default function ProductsPage({ categories, goTo }) {
   const dispatch = useDispatch()
 
-  // selector factory to check if a given id exists
   const useHasItem = (id) => useSelector(selectHasItem(id))
 
   const handleAdd = (plant) => {

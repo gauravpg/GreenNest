@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-  // will hold keyed by plant id: { plant, qty }
   items: {}
 }
 
@@ -14,7 +13,6 @@ const cartSlice = createSlice({
       if (!state.items[plant.id]) {
         state.items[plant.id] = { plant, qty: 1 }
       }
-      // if exists, do nothing (per requirement: add button disabled after adding)
     },
     increase(state, action) {
       const id = action.payload
@@ -45,7 +43,6 @@ const cartSlice = createSlice({
 
 export const { addItem, increase, decrease, removeItem, clearCart } = cartSlice.actions
 
-// Selectors
 export const selectCartItems = (state) => state.cart.items
 export const selectCartEntries = (state) => Object.values(state.cart.items)
 export const selectTotalItems = (state) =>
